@@ -1,16 +1,34 @@
 # Squawk ACP plugin
 
-This package adds **Devin** (`devin`) to Squawk. It contains no CLI or model. The runner uses Squawk's public runner kit and unstable `plugin/acp` entry. `src/shared` holds ACP behavior only. `src/devin` owns the command, tool names, launch policy, metadata and wire extensions.
+Run **Devin** (`devin`) or **GitHub Copilot** (`copilot`) from the Squawk cockpit. Both use the local CLI over ACP. The package includes neither CLI nor a model. Install and sign in to just the CLI you want to use.
 
-## Use
+## Install
 
-Use a POSIX host, Node 24.21 or later, and a Squawk main build with ACP startup checks, permission correlation and native forms (hearsay-tools/squawk#6121). **Stable Squawk 0.20.0 is too old** even though it shares the main build's base version. Install Devin CLI separately on `PATH` or set `HSQ_DEVIN_BIN` on the Squawk host. Check `devin auth status`; sign in with `devin auth login` if needed. The plugin does not read credentials or launch a login during setup.
+Use a POSIX host, Node 24.21 or later and a Squawk build with the startup checks in hearsay-tools/squawk#6121, such as `0.20.0-dev.12706`. **Stable Squawk 0.20.0 is too old** even though it shares the development build's base version.
 
-From outside an agent task, run `hsq plugins install @hearsay-tools/squawk-plugin-acp` (or `hsq plugins install /absolute/path/to/squawk-plugin-acp` after a local build), review the trust prompt and restart Squawk. Select Devin in the task picker. A real prompt uses the selected account's credits. If the CLI is absent or signed out, the runner stays registered and the affected task fails; other runners do not depend on Devin. A signed-out CLI can complete initialization and still reject its first prompt.
+From outside an agent task, run `hsq plugins install @hearsay-tools/squawk-plugin-acp`, review the trust prompt and restart Squawk. For a local build, use `hsq plugins install /absolute/path/to/squawk-plugin-acp` instead. Version 0.1.0 provides Devin only. For both runners use 0.2.0.
+
+Choose the runner in the task picker. A real prompt uses the selected account's credits. If one CLI is absent or signed out, the other runner does not need it. A signed-out CLI can complete initialization and still reject a task. Sign in outside Squawk, not in a task prompt.
+
+## GitHub Copilot
+
+Install GitHub Copilot CLI on `PATH` or set `HSQ_COPILOT_BIN` on the host. Run `copilot login` before starting Squawk. Leave the model and effort unset to use the CLI defaults. The recorded CLI offered only Auto and rejected explicit reasoning effort for it.
+
+New messages wait until the current turn ends: sending a second ACP prompt immediately would interrupt the first. Continue loads the saved session without showing its old messages twice. Token counts are changes in the CLI's cumulative usage within one session, not a price or the context window size.
+
+### Copilot tool policy
+
+Copilot can read files without asking for permission. The runner therefore restricts available tools at launch, not just when the CLI asks for approval. It omits native delegation and only lists the active Squawk bridge tools for the task. If the task grants shell access but requires a command prefix list, the runner refuses to start: it cannot enforce those prefixes on commands that bypass approval. It also refuses an empty tool list rather than risk enabling the CLI defaults.
+
+These limits control tool availability, not filesystem access within a tool. Use an isolated workspace for untrusted tasks.
+
+## Devin
+
+Install Devin CLI on `PATH` or set `HSQ_DEVIN_BIN` on the Squawk host. Check `devin auth status`; sign in with `devin auth login` if needed.
 
 The catalog comes from `devin models list --format json`; it can include models outside the current plan. Leave model and effort empty to use the CLI default. For a pin, the runner requires the requested model UID or effort variant among the session's offered options. `devin skills list --json` supplies skill triggers. Continue uses `session/load`, discards replayed events and sends current session instructions. A refused load opens a new session with the fallback brief. Stop cancels open forms, interrupts the prompt and lets Squawk reap the process tree. Token totals reflect the last inference of a turn, not an invoice.
 
-## Tool policy
+### Devin tool policy
 
 Each process runs `devin --config <private file> acp --process-model in-process`. The runner creates a private directory per session. It does not install hooks into a project or the user's home. Squawk removes the directory at exit.
 
@@ -29,6 +47,8 @@ npm run check:package
 squeal start
 squeal run --all --force --wait 60000
 ```
+
+The plugin uses Squawk's public runner kit and unstable `plugin/acp` entry. `src/shared` holds common ACP behavior. Each runner owns its launch policy, tool names and wire extensions under `src/devin` or `src/copilot`.
 
 The lockfile is a development bootstrap. The required cockpit test needs Squawk's `startPluginTestCockpit({binDir})`, `startTask` and `cancelTask`. CI builds a fresh checkout of `hearsay-tools/squawk` main and installs its `--pack-only` snapshot before `npm run check`. It never publishes. Tests import `dist` (or `HSQ_PLUGIN_DIR/dist`), run a fake CLI and use selected scrubbed frames from Squawk's `docs/runners/devin-fixtures` for CLI 3000.18.13. No login, live model or browser is needed.
 
