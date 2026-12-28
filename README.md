@@ -20,6 +20,8 @@ New messages wait until the current turn ends: sending a second ACP prompt immed
 
 Copilot can read files without asking for permission. The runner therefore restricts available tools at launch, not just when the CLI asks for approval. It omits native delegation and only lists the active Squawk bridge tools for the task. If the task grants shell access but requires a command prefix list, the runner refuses to start: it cannot enforce those prefixes on commands that bypass approval. It also refuses an empty tool list rather than risk enabling the CLI defaults.
 
+When Copilot asks for shell approval, the adapter matches a simple command to the original tool call. It rejects compound commands, redirects and ambiguous inputs rather than guessing what to approve. A tool on the launch list may still be unavailable to a model.
+
 These limits control tool availability, not filesystem access within a tool. Use an isolated workspace for untrusted tasks.
 
 ## Devin
@@ -50,6 +52,8 @@ squeal run --all --force --wait 60000
 
 The plugin uses Squawk's public runner kit and unstable `plugin/acp` entry. `src/shared` holds common ACP behavior. Each runner owns its launch policy, tool names and wire extensions under `src/devin` or `src/copilot`.
 
-The lockfile is a development bootstrap. The required cockpit test needs Squawk's `startPluginTestCockpit({binDir})`, `startTask` and `cancelTask`. CI builds a fresh checkout of `hearsay-tools/squawk` main and installs its `--pack-only` snapshot before `npm run check`. It never publishes. Tests import `dist` (or `HSQ_PLUGIN_DIR/dist`), run a fake CLI and use selected scrubbed frames from Squawk's `docs/runners/devin-fixtures` for CLI 3000.18.13. No login, live model or browser is needed.
+The lockfile is a development bootstrap. The required cockpit test needs Squawk's `startPluginTestCockpit({binDir})`, `startTask` and `cancelTask`. CI builds a fresh checkout of `hearsay-tools/squawk` main and installs its `--pack-only` snapshot before `npm run check`. It never publishes. Tests import `dist` (or `HSQ_PLUGIN_DIR/dist`), run a fake CLI and use selected scrubbed frames from Squawk's `docs/runners/devin-fixtures` (3000.18.13) and `docs/runners/copilot-fixtures` (1.0.129). No login, live model or browser is needed.
 
-The fake CLI executes the generated hook commands. Live checks on Devin 3000.18.13 covered a native question, a write, Continue with the same session ID, a rejected shell permission, a blocked write on a read-only step and Stop during a command. Windows, named accounts, extra workspace roots, generic Squawk dry-run mocks and non-string native forms are not supported.
+The fake CLI executes the generated hook commands. Live checks on Devin 3000.18.13 covered a native question, a write, Continue with the same session ID, a rejected shell permission, a blocked write on a read-only step and Stop during a command. Live checks on Copilot 1.0.129 covered a native question, Continue with recall in the same session, a read-only task, rejecting a directory creation, Stop during a running command and the Squawk report and completion tools. A compound shell write was refused and the model did not use a native file creation tool.
+
+Windows, named accounts, extra workspace roots, generic Squawk dry-run mocks and non-string native forms are not supported.
