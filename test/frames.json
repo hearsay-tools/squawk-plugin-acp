@@ -1,0 +1,172 @@
+{
+  "form": {
+    "mode": "form",
+    "sessionId": "silky-cereal",
+    "requestedSchema": {
+      "type": "object",
+      "properties": {
+        "q0": {
+          "type": "string",
+          "title": "Red or blue?",
+          "description": "Red or blue?",
+          "oneOf": [
+            {
+              "const": "Red",
+              "title": "Red",
+              "_meta": {
+                "cognition.ai/description": "Choose Red"
+              }
+            },
+            {
+              "const": "Blue",
+              "title": "Blue",
+              "_meta": {
+                "cognition.ai/description": "Choose Blue"
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "q0"
+      ]
+    },
+    "message": "Red or blue?",
+    "_meta": {
+      "cognition.ai/allowOther": true,
+      "cognition.ai/toolCallId": "call-e5f2d346-f28c-4c20-9ce5-2dff91dd9216"
+    }
+  },
+  "permission": {
+    "sessionId": "factual-mollusk",
+    "toolCall": {
+      "toolCallId": "call-abc1d8e8-b8dd-4d01-89f4-6de79c341818",
+      "_meta": {
+        "cognition.ai/editableCommand": "touch allowed.txt && echo probe-ok",
+        "cognition.ai/permissionRule": "Exec(touch)"
+      }
+    },
+    "options": [
+      {
+        "optionId": "allow_once",
+        "name": "Allow",
+        "kind": "allow_once"
+      },
+      {
+        "optionId": "allow_session",
+        "name": "Yes, allow `touch` commands (this session)",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "allow_always",
+        "name": "Yes, always allow `touch` commands in `repo`",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "allow_always_global",
+        "name": "Yes, always allow `touch` commands in all projects",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "switch_bypass",
+        "name": "Yes, switch to bypass mode",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "reject_once",
+        "name": "Reject",
+        "kind": "reject_once"
+      }
+    ]
+  },
+  "exec": {
+    "sessionUpdate": "tool_call",
+    "toolCallId": "call-abc1d8e8-b8dd-4d01-89f4-6de79c341818",
+    "title": "Ran touch, echo",
+    "kind": "execute",
+    "content": [
+      {
+        "type": "content",
+        "content": {
+          "type": "resource",
+          "resource": {
+            "mimeType": "text/x-shellscript",
+            "text": "touch allowed.txt && echo probe-ok",
+            "uri": "tool://preview"
+          },
+          "_meta": {
+            "cognition.ai/preview_is_shell_command": true
+          }
+        }
+      }
+    ],
+    "rawInput": {
+      "command": "touch allowed.txt && echo probe-ok"
+    },
+    "_meta": {
+      "cognition.ai/commandNames": [
+        "touch",
+        "echo"
+      ],
+      "cognition.ai/inferenceToolName": "exec",
+      "cognition.ai/timestamp": "2026-12-27T23:55:02.401071968+00:00"
+    }
+  },
+  "hook": {
+    "sessionUpdate": "tool_call",
+    "toolCallId": "84698aea-d052-4ebc-aa57-77e83dd0c19c",
+    "title": "Hook block: \"/home/user/.nvm/versions/node/v26.13.0/bin/node\" \"/work/\u2026 (pre_tool)",
+    "status": "failed",
+    "_meta": {
+      "cognition.ai/eventType": "hook_execution",
+      "cognition.ai/durationMs": 28,
+      "cognition.ai/executionId": "84698aea-d052-4ebc-aa57-77e83dd0c19c",
+      "cognition.ai/hookId": "\"/home/user/.nvm/versions/node/v26.13.0/bin/node\" \"/work/\u2026",
+      "cognition.ai/phase": "pre_tool",
+      "cognition.ai/showOutput": true,
+      "cognition.ai/exitCode": 2,
+      "cognition.ai/command": "\"/home/user/.nvm/versions/node/v26.13.0/bin/node\" \"/work/hook.mjs\" \"/work/hook-log.ndjson\"",
+      "cognition.ai/decision": "block",
+      "cognition.ai/timestamp": "2026-12-28T00:00:33.190074458+00:00"
+    }
+  },
+  "child": {
+    "sessionUpdate": "agent_message_chunk",
+    "content": {
+      "type": "text",
+      "text": "pong"
+    },
+    "_meta": {
+      "cognition.ai/subagent_context": {
+        "parentAgentId": "4ddcde87"
+      },
+      "cognition.ai/timestamp": "2026-12-27T23:55:23.926068727+00:00"
+    }
+  },
+  "steers": [
+    {
+      "stopReason": "end_turn",
+      "usage": {
+        "totalTokens": 11508,
+        "inputTokens": 11466,
+        "outputTokens": 42,
+        "cachedReadTokens": 11264
+      },
+      "_meta": {
+        "cognition.ai/userMessageId": "fe3c99c7-bfaa-4c57-af41-7af592138086"
+      }
+    },
+    {
+      "stopReason": "end_turn",
+      "usage": {
+        "totalTokens": 11508,
+        "inputTokens": 11466,
+        "outputTokens": 42,
+        "cachedReadTokens": 11264
+      },
+      "_meta": {
+        "cognition.ai/userMessageId": "fe3c99c7-bfaa-4c57-af41-7af592138086"
+      }
+    }
+  ]
+}
