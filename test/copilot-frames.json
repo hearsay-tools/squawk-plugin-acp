@@ -1,0 +1,230 @@
+{
+  "shell": {
+    "sessionUpdate": "tool_call",
+    "toolCallId": "call_tWZKvUMTD0cwTvhrsaWwFKrL",
+    "title": "touch marker",
+    "kind": "execute",
+    "status": "pending",
+    "rawInput": {
+      "command": "touch marker",
+      "description": "Create marker file"
+    }
+  },
+  "permission": {
+    "sessionId": "<id-1>",
+    "toolCall": {
+      "toolCallId": "call_tWZKvUMTD0cwTvhrsaWwFKrL",
+      "title": "touch marker",
+      "kind": "execute",
+      "status": "pending",
+      "rawInput": {
+        "command": "touch marker",
+        "commands": [
+          "touch"
+        ]
+      }
+    },
+    "options": [
+      {
+        "optionId": "allow_once",
+        "kind": "allow_once",
+        "name": "Allow once"
+      },
+      {
+        "optionId": "allow_always",
+        "kind": "allow_always",
+        "name": "Always allow"
+      },
+      {
+        "optionId": "reject_once",
+        "kind": "reject_once",
+        "name": "Deny"
+      }
+    ]
+  },
+  "mcp": {
+    "sessionUpdate": "tool_call",
+    "toolCallId": "call_qqhGVZDQWS2YA0rxSXzi1UBm",
+    "title": "squawk-squawk_report",
+    "kind": "other",
+    "status": "pending",
+    "rawInput": {
+      "headline": "Recording"
+    }
+  },
+  "mcpPermission": {
+    "sessionId": "<id-1>",
+    "toolCall": {
+      "toolCallId": "call_qqhGVZDQWS2YA0rxSXzi1UBm",
+      "title": "squawk_report",
+      "kind": "other",
+      "status": "pending",
+      "rawInput": {
+        "headline": "Recording"
+      }
+    },
+    "options": [
+      {
+        "optionId": "allow_once",
+        "kind": "allow_once",
+        "name": "Allow once"
+      },
+      {
+        "optionId": "allow_always",
+        "kind": "allow_always",
+        "name": "Always allow"
+      },
+      {
+        "optionId": "reject_once",
+        "kind": "reject_once",
+        "name": "Deny"
+      }
+    ]
+  },
+  "child": {
+    "sessionUpdate": "tool_call",
+    "toolCallId": "call_fG0isSXkLLtaguvdeIMdJUwq",
+    "title": "printf CHILD",
+    "kind": "execute",
+    "status": "pending",
+    "rawInput": {
+      "command": "printf CHILD",
+      "description": "Run exactly the requested printf command"
+    },
+    "_meta": {
+      "github.com/copilot": {
+        "agentId": "<id-2>"
+      }
+    }
+  },
+  "question": {
+    "sessionUpdate": "tool_call",
+    "toolCallId": "call_JonLEhubAyujl2ZsHKfwhtH4",
+    "title": "ask_user",
+    "kind": "other",
+    "status": "pending",
+    "rawInput": {
+      "message": "Which color do you choose?",
+      "requestedSchema": {
+        "properties": {
+          "color": {
+            "type": "string",
+            "title": "Color",
+            "enum": [
+              "blue",
+              "green"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "form": {
+    "sessionId": "<id-1>",
+    "mode": "form",
+    "message": "Which color do you choose?",
+    "requestedSchema": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string",
+          "title": "Color",
+          "enum": [
+            "blue",
+            "green"
+          ]
+        }
+      }
+    },
+    "toolCallId": "call_JonLEhubAyujl2ZsHKfwhtH4"
+  },
+  "usage": [
+    {
+      "inputTokens": 34277,
+      "outputTokens": 27,
+      "totalTokens": 34304,
+      "thoughtTokens": 0,
+      "cachedReadTokens": 26624,
+      "cachedWriteTokens": 0
+    },
+    {
+      "inputTokens": 51607,
+      "outputTokens": 43,
+      "totalTokens": 51650,
+      "thoughtTokens": 0,
+      "cachedReadTokens": 43520,
+      "cachedWriteTokens": 0
+    },
+    {
+      "inputTokens": 69083,
+      "outputTokens": 59,
+      "totalTokens": 69142,
+      "thoughtTokens": 0,
+      "cachedReadTokens": 60416,
+      "cachedWriteTokens": 0
+    }
+  ],
+  "configOptions": [
+    {
+      "type": "select",
+      "id": "model",
+      "name": "Model",
+      "category": "model",
+      "description": "The AI model Copilot uses to generate responses.",
+      "currentValue": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "name": "Auto",
+          "description": "Let Copilot pick the best model",
+          "_meta": null
+        },
+        {
+          "value": "auto",
+          "name": "Auto",
+          "description": "Auto",
+          "_meta": {
+            "copilotUsage": "1x",
+            "copilotEnablement": "enabled"
+          }
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "allow_all",
+      "name": "Permissions",
+      "category": "permissions",
+      "description": "Controls whether Copilot prompts for approval before using tools, accessing paths, or fetching URLs.",
+      "currentValue": "off",
+      "options": [
+        {
+          "value": "off",
+          "name": "Manual",
+          "description": "Require approval for tool, path, and URL requests"
+        },
+        {
+          "value": "auto",
+          "name": "Assisted",
+          "description": "LLM review approves requests it judges safe; prompts otherwise. Not a security boundary."
+        },
+        {
+          "value": "on",
+          "name": "Allow All",
+          "description": "Automatically approve all tool, path, and URL requests"
+        }
+      ]
+    }
+  ],
+  "missing": {
+    "code": -32002,
+    "message": "Resource not found: Session <id-1> not found",
+    "data": {
+      "uri": "Session <id-1> not found"
+    }
+  },
+  "auth": {
+    "code": -32000,
+    "message": "Authentication required"
+  }
+}
