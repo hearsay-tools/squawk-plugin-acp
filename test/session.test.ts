@@ -60,8 +60,14 @@ it('applies native denies and the same pre-execution hook to every caller, witho
   expect(existsSync(temp)).toBe(false);
 });
 
-it('never sends a restricted prompt without a hook receipt', async () => {
-  const { session, wire } = start('no-hook');
+it('waits for the policy receipt when session/new answers before SessionStart', async () => {
+  const { session, wire } = start('late-hook');
+  await session.result;
+  expect(wire().filter((row) => row.method === 'session/prompt')).toHaveLength(1);
+});
+
+it.each(['wrong-hook', 'no-hook'])('refuses a prompt without a matching receipt: %s', async mode => {
+  const { session, wire } = start(mode);
   await expect(session.result).rejects.toThrow(/hook/i);
   expect(wire().some((row) => row.method === 'session/prompt')).toBe(false);
 });

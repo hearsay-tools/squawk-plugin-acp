@@ -1,4 +1,5 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { setTimeout as delay } from 'node:timers/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,6 +39,7 @@ export function createAgent(executable: string, spec: AgentRunSpec, env: NodeJS.
   const temp = mkdtempSync(join(tmpdir(), 'squawk-devin-'));
   try {
     const config = configure(temp, policy);
+    let activated = false;
     return {
       backend: 'devin',
       label: 'Devin',
@@ -55,14 +57,29 @@ export function createAgent(executable: string, spec: AgentRunSpec, env: NodeJS.
       resolveModel,
       openingSystemPrompt: (opening) =>
         opening === 'replaced' ? (spec.resumeFallbackSystemPrompt ?? spec.systemPrompt) : spec.systemPrompt,
-      startMode() {
-        // Both hooks are in one private config. Refuse even a successful handshake if it was ignored.
-        try {
-          if (readFileSync(join(temp, 'active'), 'utf8').trim()) return 'accept-edits';
-        } catch {
-          /* No SessionStart receipt. */
-        }
+      async beforeConfigure(signal, sessionId) {
+        // SessionStart can finish after the CLI has acknowledged session/new.
+        const deadline = performance.now() + 3000;
+        do {
+          signal.throwIfAborted();
+          let receipt: string | undefined;
+          try {
+            receipt = readFileSync(join(temp, 'active'), 'utf8');
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+          }
+          if (receipt === sessionId) {
+            activated = true;
+            return;
+          }
+          if (receipt) break;
+          await delay(50, undefined, { signal });
+        } while (performance.now() < deadline);
         throw new Error('Devin did not activate the task policy hook. Refusing to send the prompt.');
+      },
+      startMode() {
+        if (!activated) throw new Error('Update Squawk to a build with ACP startup checks.');
+        return 'accept-edits';
       },
       redact: () => '',
     };

@@ -23,7 +23,7 @@ const hook = (event, name, input) =>
     shell: true,
     input: JSON.stringify({
       hook_event_name: event,
-      session_id: 'fake-session',
+      session_id: mode === 'wrong-hook' ? 'other' : 'fake-session',
       tool_name: name,
       tool_input: input,
     }),
@@ -48,10 +48,11 @@ for await (const line of createInterface({ input: process.stdin })) {
   else if (method === 'session/load' && mode === 'missing')
     send({ id, error: { code: -32016, message: 'Session not found' } });
   else if (method === 'session/new' || method === 'session/load') {
-    if (mode !== 'no-hook') hook('SessionStart');
+    if (mode !== 'no-hook' && mode !== 'late-hook') hook('SessionStart');
     if (method === 'session/load')
       update({ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'old history' } });
     reply({ ...(method === 'session/new' ? { sessionId } : {}), configOptions: [] });
+    if (mode === 'late-hook') hook('SessionStart');
   } else if (method === 'session/prompt') {
     prompt = id;
     if (mode === 'signed-out') send({ id, error: { code: -32000, message: 'Please log in to use Devin.' } });
