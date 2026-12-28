@@ -4,13 +4,19 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { startPluginTestCockpit } from '@hearsay-tools/squawk/plugin/test';
 
-it('starts and stops a task with the installed plugin and a fake CLI', async () => {
+it('starts and stops both runners with the installed plugin and fake CLIs', async () => {
   const binDir = mkdtempSync(join(tmpdir(), 'devin-bin-'));
+  const copilotEvents = join(binDir, 'copilot-events');
   const events = join(binDir, 'events');
   const fake = new URL('./fake.mjs', import.meta.url);
   writeFileSync(
     join(binDir, 'devin'),
     `#!/usr/bin/env node\nprocess.env.FAKE_EVENTS = ${JSON.stringify(events)};\nimport(${JSON.stringify(fake.href)});\n`,
+    { mode: 0o700 },
+  );
+  writeFileSync(
+    join(binDir, 'copilot'),
+    `#!/usr/bin/env node\nprocess.env.FAKE_EVENTS = ${JSON.stringify(copilotEvents)};\nimport(${JSON.stringify(new URL('./copilot.mjs', import.meta.url).href)});\n`,
     { mode: 0o700 },
   );
   try {
@@ -31,6 +37,15 @@ it('starts and stops a task with the installed plugin and a fake CLI', async () 
       }, wait);
       expect(await cockpit.cancelTask(id)).toBe(true);
       await vi.waitFor(() => expect(readFileSync(events, 'utf8')).toContain('session/cancel'), wait);
+      expect(await cockpit.get('/models?runner=copilot')).toMatchObject({ models: [{ id: 'auto' }] });
+      expect(await cockpit.get(`/p/${cockpit.project}/runner-skills?runner=copilot`)).toMatchObject({
+        skills: [{ id: 'probe' }],
+      });
+      const copilot = await cockpit.startTask({ runner: 'copilot', task: 'Wait until cancelled.' });
+      await vi.waitFor(() => expect(readFileSync(copilotEvents, 'utf8')).toContain('allow_once'), wait);
+      expect(readFileSync(copilotEvents, 'utf8')).toContain('bridge-ready');
+      expect(await cockpit.cancelTask(copilot)).toBe(true);
+      await vi.waitFor(() => expect(readFileSync(copilotEvents, 'utf8')).toContain('session/cancel'), wait);
     } finally {
       await cockpit.close();
     }
