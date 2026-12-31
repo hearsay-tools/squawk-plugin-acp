@@ -57,3 +57,11 @@ The lockfile is a development bootstrap. The required cockpit test needs Squawk'
 The fake CLI executes the generated hook commands. Live checks on Devin 3000.18.13 covered a native question, a write, Continue with the same session ID, a rejected shell permission, a blocked write on a read-only step and Stop during a command. Live checks on Copilot 1.0.129 covered a native question, Continue with recall in the same session, a read-only task, rejecting a directory creation, Stop during a running command and the Squawk report and completion tools. A compound shell write was refused and the model did not use a native file creation tool.
 
 Windows, named accounts, extra workspace roots, generic Squawk dry-run mocks and non-string native forms are not supported.
+
+## Release
+
+1. Merge a pull request that sets the new version in `package.json` and in `package-lock.json`.
+2. Push the tag `v<version>` on that commit of `main`.
+3. The release workflow builds, tests and packs the plugin. The owner approves the environment `npm`. Then the workflow publishes that exact file with npm trusted publishing. There is no npm token.
+
+npm trusts the workflow file `release.yml` with the environment `npm`. Keep both names.
