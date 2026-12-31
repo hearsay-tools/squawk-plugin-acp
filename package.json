@@ -1,6 +1,6 @@
 {
   "name": "@hearsay-tools/squawk-plugin-acp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "repository": { "type": "git", "url": "git+https://github.com/hearsay-tools/squawk-plugin-acp.git" },
   "publishConfig": { "access": "public" },
   "description": "Run Devin and GitHub Copilot CLI tasks over ACP in Squawk",
@@ -9,7 +9,7 @@
   "type": "module",
   "exports": { ".": "./dist/index.js" },
   "files": ["dist"],
-  "engines": { "squawk": "^0.20.0 || ^0.21.0" },
+  "engines": { "squawk": ">=0.21.0 <1.0.0" },
   "scripts": {
     "prepr": "node scripts/prepr.mjs",
     "build": "hsq plugins build",
@@ -20,7 +20,7 @@
     "check": "npm run typecheck && npm test && npm run check:package"
   },
   "devDependencies": {
-    "@hearsay-tools/squawk": "0.20.0-dev.12706",
+    "@hearsay-tools/squawk": "0.21.0",
     "playwright": "1.66.1",
     "@types/node": "24.19.1",
     "esbuild": "0.28.1",
