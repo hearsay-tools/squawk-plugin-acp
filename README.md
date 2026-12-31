@@ -4,9 +4,9 @@ Run **Devin** (`devin`) or **GitHub Copilot** (`copilot`) from the Squawk cockpi
 
 ## Install
 
-Use a POSIX host, Node 24.21 or later and a Squawk build with the startup checks in hearsay-tools/squawk#6121, such as `0.20.0-dev.12706`. **Stable Squawk 0.20.0 is too old** even though it shares the development build's base version.
+Use a POSIX host, Node 24.21 or later and a Squawk build with the startup checks in hearsay-tools/squawk#6121, such as stable 0.21.0. **Stable Squawk 0.20.0 is too old.**
 
-From outside an agent task, run `hsq plugins install @hearsay-tools/squawk-plugin-acp`, review the trust prompt and restart Squawk. For a local build, use `hsq plugins install /absolute/path/to/squawk-plugin-acp` instead. Version 0.1.0 provides Devin only. For both runners use 0.2.0.
+From outside an agent task, run `hsq plugins install @hearsay-tools/squawk-plugin-acp`, review the trust prompt and restart Squawk. For a local build, use `hsq plugins install /absolute/path/to/squawk-plugin-acp` instead. Version 0.1.0 provides Devin only. For both runners use 0.2.1. Version 0.2.0 does not install on Squawk 0.21.
 
 Choose the runner in the task picker. A real prompt uses the selected account's credits. If one CLI is absent or signed out, the other runner does not need it. A signed-out CLI can complete initialization and still reject a task. Sign in outside Squawk, not in a task prompt.
 
