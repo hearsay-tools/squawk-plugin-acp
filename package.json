@@ -1,6 +1,6 @@
 {
   "name": "@hearsay-tools/squawk-plugin-acp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "repository": { "type": "git", "url": "git+https://github.com/hearsay-tools/squawk-plugin-acp.git" },
   "publishConfig": { "access": "public" },
   "description": "Run Devin and GitHub Copilot CLI tasks over ACP in Squawk",
