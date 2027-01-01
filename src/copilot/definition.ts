@@ -6,6 +6,7 @@ import {
   defineRunner,
   productEnv,
 } from '@hearsay-tools/squawk/plugin';
+import { copilotLogo } from '../logos.ts';
 
 import { withoutTokens } from './environment.ts';
 
@@ -74,6 +75,7 @@ export const copilot = defineRunner({
     pickerLabel: 'Copilot',
     pickerDescription: 'Copilot CLI over ACP',
     icon: 'bot',
+    ...copilotLogo,
     installHint: hint,
     loginCommand: 'copilot login',
   },
