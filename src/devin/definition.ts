@@ -7,6 +7,7 @@ import {
   productEnv,
   type RunnerLoginStatus,
 } from '@hearsay-tools/squawk/plugin';
+import { devinLogo } from '../logos.ts';
 
 export const override = () => productEnv('DEVIN_BIN') || undefined;
 const hint = 'Install Devin CLI on PATH or set HSQ_DEVIN_BIN.';
@@ -81,6 +82,7 @@ export const devin = defineRunner({
     pickerLabel: 'Devin',
     pickerDescription: 'Devin CLI over ACP',
     icon: 'bot',
+    ...devinLogo,
     installHint: hint,
     loginCommand: 'devin auth login',
   },
